@@ -1,92 +1,78 @@
-// Задание 6.1
+// // Задание 7.1
 
-let phrases = [
-    'Довод',
-    'А роза упала на лапу Азора',
-    'Сантимент'
-];
+function printInfo() {
+    console.log("Name: " + this.name + ', ' + 'Age: ' + this.age);
+}
 
-for (let phrase of phrases) {
+const person = {
+    name: 'John',
+    age: 28
+}
 
-    let normalized = phrase.toLowerCase().replaceAll(' ', '');
-    let reversed = '';
+printInfo.call(person);
 
-    for (let i = normalized.length - 1; i >= 0; i--) {
-        reversed += normalized[i];
-    }
 
-    if (normalized === reversed) {
-        console.log(`Слово "${phrase}" является палиндромом`);
-    } else {
-        console.log(`Слово "${phrase}" не является палиндромом`);
-    }
+// // Задание 7.2
+
+function calculate() {
+
+    if (this.operator === "+") return this.a + this.b;
+    if (this.operator === "-") return this.a - this.b;
+    if (this.operator === "*") return this.a * this.b;
+    if (this.operator === "/") return this.a / this.b;
 
 }
 
-
-// Задание 6.2
-
-const arr = [1, 2, 3, 1, 5, 4, 2, 3, 5, 'they', 'don\'t', 'know', 'that', 'we', 'know', 'that', 'they', 'know'];
-const new_arr = Array.from(new Set(arr));
-
-console.log(new_arr);
-
-
-// Задание 6.3
-
-let userInput = Number(prompt("Введите любое положительное число"));
-
-if (isNaN(userInput)) {
-    alert("Введите число!");
-}
-else if (userInput < 0) {
-    alert("Введите положительное число!");
-}
-else {
-    const arrNums = [];
-    for (let i = 0; i <= userInput; i++) {
-        arrNums.push(i);
-    }
-
-    console.log(arrNums);
-}
-
-
-// Задание 6.4
-
-for (let row = 0; row < 3; row++) {
-    let line = '';
-    for (let col = 0; col < 3; col++) {
-        if ((row + col) % 2 === 0) {
-            line += 'X ';
-        } else {
-            line += 'O ';
-        }
-    }
-
-    console.log(line);
-}
-
-
-// Задание 6.5
-
-const obj = {
-  some: 'some',
-  dom: 'text',
-  arr: [1, 2, 3, 4, 5],
-  tom: 'there'
+const context = {
+    a: 2,
+    b: 3,
+    operator: "+"
 };
 
-const arrValues = [];
+const result = calculate.apply(context);
 
-for (let key in obj) {
-  if (Array.isArray(obj[key])) {
-    for (let item of obj[key]) {
-      arrValues.push(item);
+console.log(result);
+
+
+// // Задание 7.3
+
+const arrUsers = [
+    {
+        name: 'Oliver',
+        age: 18
+    },
+    {
+        name: 'George',
+        age: 19
+    },
+    {
+        name: 'Emma',
+        age: 15
     }
-  } else {
-    arrValues.push(obj[key]);
-  }
-}
+]
 
-console.log(arrValues);
+const names = arrUsers
+    .filter(user => user.age >= 18)
+    .map(user => user.name);
+
+console.log(names);
+
+
+// // Задание 7.4
+
+function setFullName(fullName) {
+    this.fullName = fullName;
+};
+
+const setPersonFullName = setFullName.bind(person);
+setPersonFullName('John Smith');
+console.log(person.fullName);
+
+
+// Задание 7.5
+
+const arrNumbers = [5, 8, 5, 6, 7, 6, 1, 2, 2, 10, 12, 10, 11, 13, 12];
+
+const uniqueNumbers = Array.from(new Set(arrNumbers)).sort((a, b) => a - b);
+
+console.log(uniqueNumbers);
